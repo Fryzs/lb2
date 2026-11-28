@@ -5,6 +5,7 @@ namespace WinFormsApp4
         public Form1()
         {
             InitializeComponent();
+            UiTheme.Theme.Apply(this);
         }
 
         private void openToolStripMenuItem_Click(object sender, EventArgs e)

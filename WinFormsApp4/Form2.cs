@@ -5,6 +5,7 @@
         public Form2()
         {
             InitializeComponent();
+            UiTheme.Theme.Apply(this);
         }
     }
 }

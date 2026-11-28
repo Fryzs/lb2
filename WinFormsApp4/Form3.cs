@@ -6,6 +6,7 @@ namespace WinFormsApp4
         public Form3()
         {
             InitializeComponent();
+            UiTheme.Theme.Apply(this);
         }
 
  
