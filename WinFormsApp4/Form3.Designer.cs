@@ -33,7 +33,7 @@
             panel1 = new Panel();
             menuStrip1 = new MenuStrip();
             openPictureToolStripMenuItem = new ToolStripMenuItem();
-            loadTeaxtToolStripMenuItem = new ToolStripMenuItem();
+            loadTextToolStripMenuItem = new ToolStripMenuItem();
             textBox1 = new TextBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel1.SuspendLayout();
@@ -43,7 +43,6 @@
             // openFileDialog1
             // 
             openFileDialog1.FileName = "openFileDialog1";
-            openFileDialog1.FileOk += openFileDialog1_FileOk_1;
             // 
             // pictureBox1
             // 
@@ -53,7 +52,6 @@
             pictureBox1.Size = new Size(800, 450);
             pictureBox1.TabIndex = 0;
             pictureBox1.TabStop = false;
-            pictureBox1.Click += pictureBox1_Click;
             // 
             // panel1
             // 
@@ -66,7 +64,7 @@
             // 
             // menuStrip1
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { openPictureToolStripMenuItem, loadTeaxtToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { openPictureToolStripMenuItem, loadTextToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(800, 24);
@@ -80,12 +78,12 @@
             openPictureToolStripMenuItem.Text = "Load Picture";
             openPictureToolStripMenuItem.Click += openPictureToolStripMenuItem_Click;
             // 
-            // loadTeaxtToolStripMenuItem
+            // loadTextToolStripMenuItem
             // 
-            loadTeaxtToolStripMenuItem.Name = "loadTeaxtToolStripMenuItem";
-            loadTeaxtToolStripMenuItem.Size = new Size(69, 20);
-            loadTeaxtToolStripMenuItem.Text = "Load Text";
-            loadTeaxtToolStripMenuItem.Click += loadTeaxtToolStripMenuItem_Click;
+            loadTextToolStripMenuItem.Name = "loadTextToolStripMenuItem";
+            loadTextToolStripMenuItem.Size = new Size(69, 20);
+            loadTextToolStripMenuItem.Text = "Load Text";
+            loadTextToolStripMenuItem.Click += loadTextToolStripMenuItem_Click;
             // 
             // textBox1
             // 
@@ -120,7 +118,7 @@
         private Panel panel1;
         private MenuStrip menuStrip1;
         private ToolStripMenuItem openPictureToolStripMenuItem;
-        private ToolStripMenuItem loadTeaxtToolStripMenuItem;
+        private ToolStripMenuItem loadTextToolStripMenuItem;
         private TextBox textBox1;
     }
 }

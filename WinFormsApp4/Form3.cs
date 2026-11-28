@@ -1,14 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-
+﻿
 namespace WinFormsApp4
 {
     public partial class Form3 : Form
@@ -18,37 +8,47 @@ namespace WinFormsApp4
             InitializeComponent();
         }
 
-        private void openFileDialog1_FileOk(object sender, CancelEventArgs e)
-        {
-
-        }
-
  
 
-        private void openFileDialog1_FileOk_1(object sender, CancelEventArgs e)
-        {
-
-        }
+        private const string ImageFilter = "Зображення|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Усі файли|*.*";
+        private const string TextFilter = "Текстові файли|*.txt|Усі файли|*.*";
 
         private void openPictureToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (openFileDialog1.ShowDialog() == DialogResult.OK)
+            openFileDialog1.Filter = ImageFilter;
+            if (openFileDialog1.ShowDialog() != DialogResult.OK) return;
+
+            try
             {
-                pictureBox1.Image = new Bitmap(openFileDialog1.FileName);
+                // Копія зображення: файл не лишається заблокованим, а попередня
+                // картинка звільняється.
+                using var loaded = Image.FromFile(openFileDialog1.FileName);
+                var old = pictureBox1.Image;
+                pictureBox1.Image = new Bitmap(loaded);
+                old?.Dispose();
+            }
+            catch (Exception ex) when (ex is IOException or OutOfMemoryException or ArgumentException or UnauthorizedAccessException)
+            {
+                // Раніше не-картинка (наприклад, .txt) аварійно закривала програму.
+                MessageBox.Show(this, "Не вдалося відкрити зображення:\n" + ex.Message, "Load Picture",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void loadTeaxtToolStripMenuItem_Click(object sender, EventArgs e)
+        private void loadTextToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (openFileDialog1.ShowDialog() == DialogResult.OK)
+            openFileDialog1.Filter = TextFilter;
+            if (openFileDialog1.ShowDialog() != DialogResult.OK) return;
+
+            try
             {
                 textBox1.Text = File.ReadAllText(openFileDialog1.FileName);
             }
-        }
-
-        private void pictureBox1_Click(object sender, EventArgs e)
-        {
-
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                MessageBox.Show(this, "Не вдалося прочитати файл:\n" + ex.Message, "Load Text",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }
